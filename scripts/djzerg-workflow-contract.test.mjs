@@ -74,6 +74,7 @@ describe("DJZerg source-build release contract", () => {
       "the production audit must precede release and application tests",
     );
     for (const command of [
+      "cargo audit --file source/zapps/djzerg/Cargo.lock",
       "npm run typecheck --prefix source/zapps/djzerg",
       "npx --prefix source/zapps/djzerg tsc -p tools",
       "cargo test --workspace --locked --manifest-path source/zapps/djzerg/Cargo.toml",
@@ -82,6 +83,11 @@ describe("DJZerg source-build release contract", () => {
     ]) {
       assert.ok(sourceGate.run.includes(command), `source gate must execute ${command}`);
     }
+    assert.doesNotMatch(
+      sourceGate.run,
+      /source\/zapps\/djzerg\/src-tauri\/Cargo\.lock/,
+      "the release must audit DJZerg's real workspace lockfile",
+    );
 
     const sourceGateIndex = build.steps.indexOf(sourceGate);
     const appBuild = requireStep(

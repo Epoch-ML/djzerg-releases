@@ -132,6 +132,8 @@ const sourceZergLangStatusRule =
   "required_status_checks:strict:on-create:Protected-base ZergLang release policy:15368";
 const sourceDJZergStatusRule =
   "required_status_checks:strict:on-create:Protected-base DJZerg release policy:15368";
+const sourceZergMeetingStatusRule =
+  "required_status_checks:strict:on-create:Protected-base ZergMeeting release policy:15368";
 
 const releaseRulesets = [
   { name: "Release branch authority", target: "branch",
@@ -171,6 +173,7 @@ const sourceRulesets = [
     bypass: [reviewerBypass], rules: [
       reviewedPullRequestRule, "required_linear_history",
       sourceZergLangStatusRule, sourceDJZergStatusRule,
+      sourceZergMeetingStatusRule,
     ] },
   { name: "Desktop release tag authority", target: "tag",
     include: desktopTags, exclude: [],

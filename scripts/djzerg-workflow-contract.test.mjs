@@ -130,10 +130,10 @@ describe("DJZerg source-build release contract", () => {
     }
     for (const token of [
       "source/zapps/djzerg/src-tauri/tauri.conf.json",
-      "config.build.beforeBuildCommand",
-      "release:assets",
-      "config.bundle.macOS.entitlements",
-      "AppEntitlements.plist",
+      "config.productName",
+      "DJZerg",
+      "config.identifier",
+      "com.zergai.djzerg",
       "config.bundle.macOS.infoPlist",
       "Info.plist",
       "cmp --silent",
@@ -142,6 +142,7 @@ describe("DJZerg source-build release contract", () => {
     ]) {
       assert.ok(binding.run.includes(token), `media binding must enforce ${token}`);
     }
+    assert.doesNotMatch(binding.run, /beforeBuildCommand|release:assets/);
   });
 
   it("generates the fail-closed production config without a mutable updater flag", () => {
@@ -172,7 +173,8 @@ describe("DJZerg source-build release contract", () => {
 
     const stage = requireStep(build, "Package a bounded unsigned source stage");
     assert.equal(stage["working-directory"], "source/zapps/djzerg");
-    assert.match(stage.run, /target\/aarch64-apple-darwin\/release\/bundle/);
+    assert.match(stage.run, /bundle_root="target\/aarch64-apple-darwin\/release\/bundle"/);
+    assert.doesNotMatch(stage.run, /src-tauri\/target/);
     assert.match(stage.run, /DJZerg_\$\{DJZERG_DESKTOP_VERSION\}_aarch64\.source\.app\.tar\.gz/);
     assert.match(stage.run, /platform: "darwin-aarch64"/);
     assert.match(stage.run, /product: "DJZerg"/);

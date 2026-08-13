@@ -618,8 +618,8 @@ describe("DJZerg release workflow contract", () => {
   it("binds every channel to a distinct embedded and signing trust root", () => {
     assert.match(workflow, /keys\/djzerg-preview-updater\.pubkey/);
     assert.match(workflow, /keys\/djzerg-stable-updater\.pubkey/);
-    assert.match(workflow, /updater-preview\.pubkey/);
-    assert.match(workflow, /updater-stable\.pubkey/);
+    assert.match(workflow, /updater\.preview\.pubkey/);
+    assert.match(workflow, /updater\.stable\.pubkey/);
     assert.doesNotMatch(workflow, /keys\/djzerg-updater-v2\.pubkey/);
     assert.doesNotMatch(workflow, /src-tauri\/updater-v2\.pubkey/);
   });

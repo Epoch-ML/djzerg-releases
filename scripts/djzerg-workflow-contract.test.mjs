@@ -156,7 +156,7 @@ describe("DJZerg source-build release contract", () => {
     assert.match(config.run, /npm run release:config/);
     assert.match(config.run, /com\.zergai\.djzerg/);
     assert.match(config.run, /DJZerg/);
-    assert.doesNotMatch(JSON.stringify(build), /UPDATER_ENABLED/);
+    assert.match(config.run, /VITE_DJZERG_UPDATER_ENABLED=true/);
     assert.doesNotMatch(JSON.stringify(build), /TAURI_UPDATER_PUBKEY/);
   });
 

@@ -253,8 +253,8 @@ jobs:
           const config = JSON.parse(
             await readFile(process.env.TAURI_CONFIG, "utf8"),
           );
-          assert.match(config.build.beforeBuildCommand, /release:assets/);
-          assert.equal(config.bundle.macOS.entitlements, "AppEntitlements.plist");
+          assert.equal(config.productName, "DJZerg");
+          assert.equal(config.identifier, "com.zergai.djzerg");
           assert.equal(config.bundle.macOS.infoPlist, "Info.plist");
           NODE
           cmp --silent "$public_entitlements" "$source_entitlements"
@@ -262,12 +262,22 @@ jobs:
       - name: Compare both tag-selected updater keys with independent trust roots
         run: |
           set -euo pipefail
-          cmp --silent \
-            release-repository/keys/djzerg-preview-updater.pubkey \
-            source/zapps/djzerg/src-tauri/updater-preview.pubkey
-          cmp --silent \
-            release-repository/keys/djzerg-stable-updater.pubkey \
-            source/zapps/djzerg/src-tauri/updater-stable.pubkey
+          node --input-type=module <<'NODE'
+          import assert from "node:assert/strict";
+          import { readFile } from "node:fs/promises";
+
+          const roots = [
+            ["preview", "release-repository/keys/djzerg-preview-updater.pubkey", "source/zapps/djzerg/src-tauri/updater.preview.pubkey"],
+            ["stable", "release-repository/keys/djzerg-stable-updater.pubkey", "source/zapps/djzerg/src-tauri/updater.stable.pubkey"],
+          ];
+          for (const [channel, trustedPath, sourcePath] of roots) {
+            const trusted = (await readFile(trustedPath, "utf8")).trim();
+            const source = (await readFile(sourcePath, "utf8")).trim();
+            assert.match(trusted, /^[A-Za-z0-9+/]+={0,2}$/, "trusted root must be canonical base64");
+            assert.equal(Buffer.from(trusted, "base64").toString("base64"), trusted, "trusted root must be canonical base64");
+            assert.equal(source, trusted, `${channel} source updater root mismatch`);
+          }
+          NODE
 
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
         with:
@@ -333,10 +343,10 @@ jobs:
           set -euo pipefail
           npm run release:config
           if [[ "$DJZERG_UPDATE_CHANNEL" == "stable" ]]; then
-            key_name="updater-stable.pubkey"
+            key_name="updater.stable.pubkey"
             trust_name="djzerg-stable-updater.pubkey"
           else
-            key_name="updater-preview.pubkey"
+            key_name="updater.preview.pubkey"
             trust_name="djzerg-preview-updater.pubkey"
           fi
           RELEASE_COMMITTED_KEY="$key_name" \
@@ -346,17 +356,31 @@ jobs:
           import { readFile } from "node:fs/promises";
 
           const config = JSON.parse(await readFile("src-tauri/tauri.release.conf.json", "utf8"));
-          const committedKey = await readFile("src-tauri/" + process.env.RELEASE_COMMITTED_KEY);
-          const trustedKey = await readFile(process.env.RELEASE_TRUST_ROOT);
-          assert.equal(Buffer.compare(committedKey, trustedKey), 0);
+          const committedKey = await readFile(
+            "src-tauri/" + process.env.RELEASE_COMMITTED_KEY,
+            "utf8",
+          );
+          const trustedKey = await readFile(
+            process.env.RELEASE_TRUST_ROOT,
+            "utf8",
+          );
+          assert.equal(committedKey.trim(), trustedKey.trim());
           assert.equal(config.productName, "DJZerg");
           assert.equal(config.identifier, "com.zergai.djzerg");
           assert.equal(config.version, process.env.DJZERG_VERSION);
           assert.deepEqual(config.plugins.updater.endpoints, [
             "https://epoch-ml.github.io/djzerg-releases/" + process.env.DJZERG_UPDATE_CHANNEL + "/latest.json",
           ]);
-          assert.equal(config.plugins.updater.pubkey, committedKey.toString("utf8").trim());
+          assert.equal(config.plugins.updater.pubkey, committedKey.trim());
           assert.equal(config.bundle.createUpdaterArtifacts, false);
+          assert.equal(
+            config.build.beforeBuildCommand,
+            "npm run release:assets && VITE_DJZERG_UPDATER_ENABLED=true npm run generate",
+          );
+          assert.deepEqual(config.bundle.resources, {
+            "../dist/release-assets/drum_kits": "assets/drum_kits",
+          });
+          assert.equal(config.bundle.macOS.entitlements, "AppEntitlements.plist");
           NODE
 
       - name: Build the unsigned app without release signing credentials
@@ -376,7 +400,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          app="src-tauri/target/aarch64-apple-darwin/release/bundle/macos/DJZerg.app"
+          app="target/aarch64-apple-darwin/release/bundle/macos/DJZerg.app"
           test -x "$app/Contents/MacOS/djzerg"
           resources="$app/Contents/Resources/assets/drum_kits"
           test -d "$resources" && test ! -L "$resources"
@@ -402,7 +426,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          bundle_root="src-tauri/target/aarch64-apple-darwin/release/bundle"
+          bundle_root="target/aarch64-apple-darwin/release/bundle"
           apps=()
           while IFS= read -r path; do
             apps+=("$path")
@@ -419,9 +443,9 @@ jobs:
             "${apps[0]}" \
             "$archive"
           if [[ "$DJZERG_UPDATE_CHANNEL" == "stable" ]]; then
-            key_name="updater-stable.pubkey"
+            key_name="updater.stable.pubkey"
           else
-            key_name="updater-preview.pubkey"
+            key_name="updater.preview.pubkey"
           fi
           cp "src-tauri/$key_name" "$source_stage/updater.pubkey"
 

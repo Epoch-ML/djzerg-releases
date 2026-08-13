@@ -325,7 +325,7 @@ jobs:
         run: |
           set -euo pipefail
           npm audit --omit=dev --audit-level=moderate --prefix source/zapps/djzerg
-          cargo audit --file source/zapps/djzerg/src-tauri/Cargo.lock
+          cargo audit --file source/zapps/djzerg/Cargo.lock
           npm run test:release --prefix source/zapps/djzerg
           npm test --prefix source/zapps/djzerg
           npm run typecheck --prefix source/zapps/djzerg

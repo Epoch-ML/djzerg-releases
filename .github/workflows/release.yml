@@ -329,7 +329,7 @@ jobs:
           npm run test:release --prefix source/zapps/djzerg
           npm test --prefix source/zapps/djzerg
           npm run typecheck --prefix source/zapps/djzerg
-          npx --prefix source/zapps/djzerg tsc -p tools
+          npx --prefix source/zapps/djzerg tsc -p source/zapps/djzerg/tools
           cargo test --workspace --locked --manifest-path source/zapps/djzerg/Cargo.toml
           cargo clippy --workspace --locked --manifest-path source/zapps/djzerg/Cargo.toml -- -D warnings
           cargo fmt --all --manifest-path source/zapps/djzerg/Cargo.toml -- --check

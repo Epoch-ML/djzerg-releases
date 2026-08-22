@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "product": "djzerg-desktop",
+  "channel": "stable",
+  "version": "0.1.0",
+  "release_tag": "djzerg-v0.1.0",
+  "source_repository": "Epoch-ML/zerg",
+  "source_sha": "2a901109cd163035682d26eae90eb34fb2ea6b8a",
+  "source_ref": "refs/tags/djzerg-v0.1.0",
+  "requested_at": "2026-08-22T18:14:37.000Z",
+  "updater_public_key_sha256": "bfe118faecc5ce1b8c10cb4e12d3047150f225e145eb3b98babeb918bd40bcf7"
+}

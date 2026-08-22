@@ -76,7 +76,7 @@ describe("DJZerg source-build release contract", () => {
     for (const command of [
       "cargo audit --file source/zapps/djzerg/Cargo.lock",
       "npm run typecheck --prefix source/zapps/djzerg",
-      "npx --prefix source/zapps/djzerg tsc -p tools",
+      "npx --prefix source/zapps/djzerg tsc -p source/zapps/djzerg/tools",
       "cargo test --workspace --locked --manifest-path source/zapps/djzerg/Cargo.toml",
       "cargo clippy --workspace --locked --manifest-path source/zapps/djzerg/Cargo.toml -- -D warnings",
       "cargo fmt --all --manifest-path source/zapps/djzerg/Cargo.toml -- --check",

@@ -382,6 +382,26 @@ describe("DJZerg source-build release contract", () => {
     requireStep(aggregate, "Collect and verify the immutable release payload");
   });
 
+  it("continues publication after the alternate channel signer is skipped", () => {
+    const guardedJobs = [
+      ["publish", ["validate", "sign-updater"]],
+      ["promote-feed", ["validate", "publish"]],
+      ["deploy-pages", ["validate", "promote-feed"]],
+    ];
+
+    for (const [jobName, needs] of guardedJobs) {
+      const job = requireJob(jobName);
+      assert.deepEqual(job.needs, needs);
+      assert.equal(
+        job.if?.replace(/\s+/g, " "),
+        `always() && !cancelled() && ${needs
+          .map((need) => `needs.${need}.result == 'success'`)
+          .join(" && ")}`,
+        `${jobName} must override transitive skip propagation while requiring every direct dependency to succeed`,
+      );
+    }
+  });
+
   it("destroys the source deploy key before materializing source bytes", () => {
     const build = requireJob("build-macos");
     const checkout = requireStep(build, "Check out the exact SHA and matching source tag");

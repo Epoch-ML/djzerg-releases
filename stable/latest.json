@@ -1,11 +1,11 @@
 {
-  "version": "0.1.0",
+  "version": "0.1.1",
   "notes": "",
-  "pub_date": "2026-08-22T18:14:37.000Z",
+  "pub_date": "2026-08-22T20:26:47.000Z",
   "platforms": {
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTQTVkV28yTkhXRUYrZ1ZrcFNUYzAzajQ0a3ZNRk9icEE3WlR2WXFaYjlnejZLTWlBSHFheDNxaGwwc2llWERHa2JwK3UwSHprVUhnM1UwSUFIN0N6UGJHRWVCc2NnSEFzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzg3NDI3NTcyCWZpbGU6REpaZXJnXzAuMS4wX2FhcmNoNjQuYXBwLnRhci5negpjZWhUYXRKTlI0TXl3bXQxVk5HeS9SWTZPK0VjTFRzSFRVbFhxU1dXZXFsL0NTUmNhQXlRVVQrbTdLamVFNTIxYkNxc0dJb0xWMTdPdG9ZczZFZ05CZz09Cg==",
-      "url": "https://github.com/Epoch-ML/djzerg-releases/releases/download/djzerg-v0.1.0/DJZerg_0.1.0_aarch64.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTQTVkV28yTkhXRUJsTjFqdGo0S0ZoTXcxTENvWkxKWUxxdEYrY3paVTdmR1llaTJHbXNTTTdPTFJpQit0QzR4blBNMkVERm1XNzRWd1BUSDRpVG5EMzI0ZURWeVlqbVFrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzg3NDMzMDg4CWZpbGU6REpaZXJnXzAuMS4xX2FhcmNoNjQuYXBwLnRhci5negpBeHdxMlM5bUEvUnVFcDNKckZWM3d0dTBRQTZJL3VmbGFFeE1nUUtQSXlaVnBhM3FYakVnRjJFZmFqNzhZSE40T0ppUUM0MWVyNDlUQmV4YXFNdktBQT09Cg==",
+      "url": "https://github.com/Epoch-ML/djzerg-releases/releases/download/djzerg-v0.1.1/DJZerg_0.1.1_aarch64.app.tar.gz"
     }
   }
 }

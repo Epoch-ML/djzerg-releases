@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "product": "DJZerg",
+  "version": "0.1.1",
+  "channel": "stable",
+  "platform": "darwin-aarch64",
+  "source_sha": "5482ee677c78bbfe52008593bf14e2e9b27e0279",
+  "apple_notarized": true,
+  "artifacts": [
+    {
+      "name": "DJZerg_0.1.1_aarch64.app.tar.gz",
+      "sha256": "a6ce48f0a6daf8b78a4eb0f09fc9fbc4be1e57791e627eaba558e78db16d1522"
+    },
+    {
+      "name": "DJZerg_0.1.1_aarch64.app.tar.gz.sig",
+      "sha256": "620f7ef1c4f7f74461157caec0e50d0f1703da4028af9d03ed7d737c46165dfd"
+    },
+    {
+      "name": "DJZerg_0.1.1_aarch64.dmg",
+      "sha256": "872cf8c7e763b10044da051103ccac12b8f07c4401846150edb6887dbb2b89f8"
+    }
+  ]
+}
